@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Easy Subscribe
  * Description:       Easy way to integrate the form and collect subscribers.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Devnet
@@ -149,7 +149,7 @@ if ( function_exists( 'devnet_esub_fs' ) ) {
         $plugin->run();
     }
 
-    define( 'DEVNET_ESUB_VERSION', '2.0.0' );
+    define( 'DEVNET_ESUB_VERSION', '2.0.1' );
     define( 'DEVNET_ESUB_DB_VERSION', 3 );
     define( 'DEVNET_ESUB_NAME', 'Easy Subscribe' );
     define( 'DEVNET_ESUB_SLUG', plugin_basename( __FILE__ ) );

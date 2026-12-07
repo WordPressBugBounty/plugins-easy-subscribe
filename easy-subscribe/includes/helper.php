@@ -589,6 +589,15 @@ class Helper
 
 
     /**
+     * Signature of the list a form was rendered with (shortcode `list`, a product's list). The subscribe endpoint is
+     * public, so it accepts a list other than the form's own only with this key. Stable, so cached pages keep working.
+     */
+    public static function list_key($form_id, $list)
+    {
+        return wp_hash('esub-list|' . $form_id . '|' . $list);
+    }
+
+    /**
      * Extracts the form ID from a string like 'devnet_esub_form' or 'devnet_esub_form_123'.
      *
      */

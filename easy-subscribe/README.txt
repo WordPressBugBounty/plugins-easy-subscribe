@@ -3,8 +3,8 @@ Contributors: devnethr, MarinMatosevic
 Tags: newsletter, subscribe, email list, lead generation, subscribers
 Requires PHP: 7.4
 Requires at least: 6.4
-Stable tag: 2.0.0
-Tested up to: 7.1
+Stable tag: 2.0.1
+Tested up to: 7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,11 +103,11 @@ Here are some other plugins we have developed that you might find useful:
     - [FSL Discount Add-On](https://devnet.hr/plugins/free-shipping-label/fsl-discount) - By setting customizable thresholds for single, double, or triple-step discounts, you’ll motivate shoppers to add more to their carts.
 - [Product Price History](https://wordpress.org/plugins/product-price-history/) - Track product price history with customizable charts and graphs on your WooCommerce store. Show lowest price and increase customer trust.
 - [Easy Subscribe](https://wordpress.org/plugins/easy-subscribe/) - Effortlessly integrate customizable subscription forms on your WordPress site with a simple shortcode.
-    - The Ecommerce plan includes WooCommerce product forms, order subscriptions, imports and classic checkout consent.
 - [Easy Booking Calendar](https://wordpress.org/plugins/easy-booking-calendar/) - Turn any product into a reservation-ready item. This plugin adds a customizable calendar to product pages, allowing customers to select date ranges for bookings.
-- [BizNotes](https://wordpress.org/plugins/biznotes/) - Exclusive admin notes for seamless order management among multiple admins. Effortless collaboration, powered up.
 - [Snap Blocks](https://wordpress.org/plugins/snap-blocks/) - A lightweight plugin that lets you create reusable content blocks in WordPress.
 - [PingVid](https://wordpress.org/plugins/pingvid/) - A lightweight WordPress plugin that adds a floating video widget to your site.
+- [StoreFence](https://wordpress.org/plugins/storefence/) - WooCommerce customer blocklist.
+- [BizNotes](https://wordpress.org/plugins/biznotes/) - Exclusive admin notes for seamless order management among multiple admins. Effortless collaboration, powered up.
 
 
 == Installation ==
@@ -193,14 +193,26 @@ Currently, Easy Subscribe focuses on collecting and exporting subscribers. Subsc
 
 == Screenshots ==
 
-1. Filled form style
-2. Outlined form style
-3. Standard form style
-4. Subscribers table
-5. Settings page
-6. Settings page
+1. A signup form on a dark landing page hero, with lighter fields and your own button color.
+2. A newsletter card: filled fields with icons, in your brand color.
+3. A stacked form in a blog sidebar.
+4. Combined layout with first and last name, underlined fields and a consent checkbox (GDPR).
+5. Email only: a one-line form for a coming soon page.
+6. Settings: every form with its own text, fields, style and shortcode.
+7. Settings: six popup designs, position and image.
+8. WooCommerce: a marketing consent checkbox at checkout.
+9. Subscribers: filter by list or date and download a CSV.
 
 == Changelog ==
+
+= 2.0.1 =
+
+*2026-12-07*
+
+* Fix: List filter on the Subscribers page sometimes empty
+* Fix: CSV export broke on names with a comma, quote or #
+* Security: Fixed a stored XSS in the Subscribers list filter (CVE-2026-140023). Thanks to Afifudin Maarif and Wordfence
+* Security: Subscribe requests can no longer choose the list, double opt-in or the confirmation link
 
 = 2.0.0 =
 

@@ -111,7 +111,7 @@ class EasySubscribe_Public {
         $content_before_form = apply_filters( 'esub_form_introduction', $form['content_before_form'] ?? '', $form_id );
         $instance_id = wp_unique_id( 'esub-form-' );
         $instance_list = $script_data['options']['forms'][$form_id]['list'] ?? $form['list'] ?? '';
-        $form_html = '<div class="easy-subscribe ' . esc_attr( $wrapper_id ) . '" data-wrapper-id="' . esc_attr( $wrapper_id ) . '" data-esub-form-id="' . esc_attr( $form_id ) . '" data-esub-instance-id="' . esc_attr( $instance_id ) . '" data-esub-list="' . esc_attr( $instance_list ) . '">';
+        $form_html = '<div class="easy-subscribe ' . esc_attr( $wrapper_id ) . '" data-wrapper-id="' . esc_attr( $wrapper_id ) . '" data-esub-form-id="' . esc_attr( $form_id ) . '" data-esub-instance-id="' . esc_attr( $instance_id ) . '" data-esub-list="' . esc_attr( $instance_list ) . '" data-esub-list-key="' . esc_attr( Helper::list_key( $form_id, $instance_list ) ) . '">';
         if ( $content_before_form ) {
             $form_html .= '<div class="esub-before-form">' . wp_kses_post( $content_before_form ) . '</div>';
         }

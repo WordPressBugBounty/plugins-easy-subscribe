@@ -319,14 +319,32 @@ class EasySubscribe_Admin {
                 'pending_confirmation' => false,
             ] );
         }
+        // Anyone can call this endpoint, so the list, double opt-in and confirmation link come from the form's
+        // settings, never from the request as such. Forms before 1.5.0 didn't send form_id: the main form.
+        $forms = Helper::get_all_options()['forms'] ?? [];
+        $form_id = ( sanitize_key( (string) $request->get_param( 'form_id' ) ) ?: 'devnet_esub_form' );
+        $form = $forms[$form_id] ?? null;
+        if ( !is_array( $form ) ) {
+            return rest_ensure_response( [
+                'id'                   => null,
+                'response'             => 'error',
+                'pending_confirmation' => false,
+            ] );
+        }
+        // Another list (shortcode `list`, a product's list) only when the page signed it.
+        $list = (string) $request->get_param( 'list' );
+        $key = (string) $request->get_param( 'list_key' );
+        if ( $list !== (string) $form['list'] && ($key === '' || !hash_equals( Helper::list_key( $form_id, $list ), $key )) ) {
+            $list = (string) $form['list'];
+        }
         $args = [
             'name'          => $request->get_param( 'name' ),
             'last_name'     => $request->get_param( 'last_name' ),
             'email'         => $request->get_param( 'email' ),
-            'list'          => $request->get_param( 'list' ),
-            'double_opt_in' => $request->get_param( 'double_opt_in' ),
-            'origin_url'    => $request->get_param( 'origin_url' ),
-            'form_id'       => $request->get_param( 'form_id' ),
+            'list'          => $list,
+            'double_opt_in' => !empty( $form['double_opt_in'] ),
+            'origin_url'    => wp_validate_redirect( (string) $request->get_param( 'origin_url' ), home_url( '/' ) ),
+            'form_id'       => $form_id,
         ];
         // Return data as JSON
         return rest_ensure_response( Helper::create_entry( $args ) );
@@ -392,6 +410,12 @@ class EasySubscribe_Admin {
                     'required'          => true,
                 ],
                 'list'          => [
+                    'type'              => 'string',
+                    'sanitize_callback' => 'sanitize_text_field',
+                    'validate_callback' => 'rest_validate_request_arg',
+                    'required'          => false,
+                ],
+                'list_key'      => [
                     'type'              => 'string',
                     'sanitize_callback' => 'sanitize_text_field',
                     'validate_callback' => 'rest_validate_request_arg',
